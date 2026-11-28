@@ -1,0 +1,137 @@
+.main-display {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--muted);
+  background: var(--surface-display);
+  overflow: hidden;
+}
+
+.main-display__header,
+.main-display__footer {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 72px;
+  padding: 23px 60px 0 23px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.main-display__header {
+  border-bottom: 1px solid var(--muted);
+}
+
+.main-display__footer {
+  height: 71px;
+  border-top: 1px solid var(--muted);
+}
+
+.main-display__label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.main-display__state {
+  margin: 1px 0 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Everything between the header and footer rules scrolls together, so short
+   viewports still get usable reading space. Right margin keeps the scrollbar clear
+   of the calibration ticks. */
+.main-display__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-right: 22px;
+  padding: 37px 9px 32px 31px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+.hero {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.hero__first {
+  display: block;
+  font-size: 78px;
+  letter-spacing: -4px;
+}
+
+.hero__last {
+  display: block;
+  margin-top: -17px;
+  font-size: 52px;
+  letter-spacing: -3px;
+}
+
+.hero__descriptor {
+  margin: 16px 0 0 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 2px;
+}
+
+.hero__rule {
+  height: 1px;
+  margin-top: 31px;
+  background: var(--muted);
+}
+
+.main-display__prompt {
+  margin: 50px 0 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.main-display__content {
+  margin-top: 14px;
+}
+
+.main-display__cursor {
+  width: 10px;
+  height: 18px;
+  margin-top: 30px;
+  background: var(--foreground);
+  animation: cursor-blink 1.1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Calibration ticks: short every 32px, long every 128px (from the Figma frame). */
+.main-display__ticks {
+  position: absolute;
+  top: 119px;
+  bottom: 110px;
+  right: 1px;
+  width: 10px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, var(--muted) 0 1px, transparent 1px 128px) left top / 10px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--muted) 0 1px, transparent 1px 32px) left top / 5px 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-display__cursor {
+    animation: none;
+  }
+}

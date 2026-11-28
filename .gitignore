@@ -1,0 +1,3 @@
+# Written daily by the wikipediaScraper job; today.sample.json is the committed fallback.
+backend/data/today.json
+__pycache__/

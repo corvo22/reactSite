@@ -1,0 +1,220 @@
+/* Intro screen (Figma "Desktop - 1"). All timings come from the Figma motion data:
+   one 4.8s loop shared by every animated layer. */
+
+.intro {
+  --intro-scale: 1;
+  --loop: 4.8s;
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--surface-auxiliary);
+}
+
+.intro img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+/* ---------- Corners ---------- */
+
+.intro__corner {
+  position: absolute;
+  transform: scale(var(--intro-scale));
+}
+
+.intro__corner--top-left {
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+/* Rotated 90° in Figma (relativeTransform [[0,-1,62.87],[1,0,56]]). */
+.intro__leader-17 {
+  left: 62.87px;
+  top: 56px;
+  transform: rotate(90deg);
+  transform-origin: 0 0;
+}
+
+.intro__corner--top-right {
+  right: calc(30.37px * var(--intro-scale));
+  top: calc(27.33px * var(--intro-scale));
+  width: 325.306px;
+  height: 83.4162px;
+  transform-origin: 100% 0;
+}
+
+.intro__corner--bottom-left {
+  left: calc(13px * var(--intro-scale));
+  bottom: calc(5px * var(--intro-scale));
+  width: 260px;
+  height: 148px;
+  transform-origin: 0 100%;
+}
+
+.intro__title,
+.intro__subtitle {
+  position: absolute;
+  left: 53.68px;
+  margin: 0;
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.intro__title {
+  top: 5.67px;
+  font-size: 26px;
+}
+
+.intro__subtitle {
+  top: 43.67px;
+  font-size: 12px;
+}
+
+/* Character reveal: char i fades in over 373ms starting at -3600ms + i*373ms. */
+.intro__dot {
+  animation: var(--loop) linear infinite;
+}
+.intro__dot--0 { animation-name: dot-0; }
+.intro__dot--1 { animation-name: dot-1; }
+.intro__dot--2 { animation-name: dot-2; }
+.intro__dot--3 { animation-name: dot-3; }
+.intro__dot--4 { animation-name: dot-4; }
+.intro__dot--5 { animation-name: dot-5; }
+
+@keyframes dot-0 { 0% { opacity: 0.643; } 2.778%, 100% { opacity: 1; } }
+@keyframes dot-1 { 0%, 2.778% { opacity: 0; } 10.556%, 100% { opacity: 1; } }
+@keyframes dot-2 { 0%, 10.556% { opacity: 0; } 18.333%, 100% { opacity: 1; } }
+@keyframes dot-3 { 0%, 18.333% { opacity: 0; } 26.111%, 100% { opacity: 1; } }
+@keyframes dot-4 { 0%, 26.111% { opacity: 0; } 33.889%, 100% { opacity: 1; } }
+@keyframes dot-5 { 0%, 33.889% { opacity: 0; } 41.667%, 100% { opacity: 1; } }
+
+/* ---------- Ring assembly ---------- */
+
+.intro__stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 1024px;
+  transform: translate(-50%, -50%) scale(var(--intro-scale));
+}
+
+.intro__rings {
+  position: absolute;
+  inset: 0;
+}
+
+/* Outer: screen-space drift (2.0s -> 3.2s, ease-in-out, then hold). */
+.ring {
+  position: absolute;
+  animation: ring-drift var(--loop) linear infinite;
+}
+
+/* Middle: fixed 3D tilt plus fade-out (3.4s -> 3.9s). */
+.ring__plane {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(22.101deg) rotateY(62.551deg);
+  opacity: var(--o);
+  animation: ring-fade var(--loop) linear infinite;
+}
+
+/* Inner: one layer per shared pivot, spinning in the ring's plane. */
+.ring__layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  fill: var(--foreground);
+  will-change: transform;
+  animation: var(--loop) linear infinite;
+}
+.ring__layer--cw { animation-name: ring-spin-cw; }
+.ring__layer--ccw { animation-name: ring-spin-ccw; }
+
+@keyframes ring-spin-cw {
+  0% { transform: rotate(0deg); }
+  41.667% { transform: rotate(360deg); }
+  81.25%, 100% { transform: rotate(702deg); }
+}
+
+@keyframes ring-spin-ccw {
+  0% { transform: rotate(0deg); }
+  41.667% { transform: rotate(-360deg); }
+  81.25%, 100% { transform: rotate(-702deg); }
+}
+
+@keyframes ring-drift {
+  0%, 41.667% { transform: translate(0, 0); animation-timing-function: var(--ease-in-out); }
+  66.667%, 100% { transform: translate(var(--tx), var(--ty)); }
+}
+
+@keyframes ring-fade {
+  0%, 70.833% { opacity: var(--o); animation-timing-function: var(--ease-in-out); }
+  81.25%, 100% { opacity: 0; }
+}
+
+/* ---------- Entry button (Figma "Enter Website — Terminal access") ---------- */
+
+.intro__enter {
+  position: absolute;
+  left: 463.53px;
+  top: 405.41px;
+  width: 512.94px;
+  height: 213.18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  cursor: pointer;
+  /* Hidden in the Figma frame; revealed once the title finishes typing (2.0s). */
+  opacity: 0;
+  animation: enter-reveal 0.4s var(--ease-in-out) 2s forwards;
+}
+
+.intro__enter img {
+  left: 43.357px;
+  top: 25.542px;
+}
+
+.intro__enter span {
+  position: absolute;
+  left: 118.47px;
+  top: 71.59px;
+  font-size: 30px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.intro__enter:focus-visible {
+  outline: none;
+}
+
+.intro__enter:focus-visible img,
+.intro__enter:hover img {
+  filter: brightness(1.25);
+}
+
+@keyframes enter-reveal {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__dot,
+  .ring,
+  .ring__plane,
+  .ring__layer {
+    animation: none;
+  }
+  .intro__dot { opacity: 1; }
+  .intro__enter {
+    animation: none;
+    opacity: 1;
+  }
+}
