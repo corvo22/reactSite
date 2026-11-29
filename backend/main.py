@@ -3,8 +3,13 @@ from spotipy.oauth2 import SpotifyOAuth
 from flask import Flask, jsonify
 from flask_cors import CORS
 from pathlib import Path
+import json
 
 app = Flask(__name__)
+
+# today.json is written daily by the wikipediaScraper job; the committed sample is
+# the fallback until the job has run on this host.
+DATA_DIR = Path(__file__).parent / 'data'
 cors = CORS(app, origins='*')
 
 sp = spotipy.Spotify(auth_manager=SpotifyOAuth(
@@ -47,6 +52,17 @@ def projects(project):
     file_path = file_path.resolve()
     f = open(file_path)
     return f.read()
+
+@app.route("/api/today", methods=['GET'])
+def today():
+    file_path = DATA_DIR / 'today.json'
+    if not file_path.exists():
+        file_path = DATA_DIR / 'today.sample.json'
+    with open(file_path, encoding='utf-8') as f:
+        response = jsonify(json.load(f))
+    # Content changes daily; make clients revalidate.
+    response.headers['Cache-Control'] = 'no-cache'
+    return response
 
 if __name__=="__main__":
     app.run(debug=True, port=8080)

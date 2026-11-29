@@ -1,0 +1,75 @@
+.control-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 8px 4px;
+}
+
+/* Resting state = the "PAUSE" variant in Figma; hover/active = the "SUBSCRIBE" variant. */
+.control-button {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 48px;
+  padding: 0 8px;
+  border: 1px solid var(--muted);
+  background: var(--surface-display);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Index notch */
+.control-button::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 3px;
+  height: 3px;
+  background: var(--foreground);
+}
+
+.control-button:hover,
+.control-button:focus-visible,
+.control-button.is-active {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background-terminal);
+}
+
+.control-button:hover::before,
+.control-button:focus-visible::before,
+.control-button.is-active::before {
+  background: var(--background);
+}
+
+.control-button:focus-visible {
+  outline: 1px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+.control-button:active {
+  transform: translateY(1px);
+}
+
+/* Buttons embedded in markdown content (```button:...``` blocks). */
+.control-button--inline {
+  display: inline-block;
+  flex: none;
+  height: auto;
+  min-height: 40px;
+  max-width: 100%;
+  margin: 4px 0 12px;
+  padding: 10px 16px;
+  text-align: left;
+  white-space: normal;
+}

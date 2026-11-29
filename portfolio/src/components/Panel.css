@@ -1,0 +1,108 @@
+.panel {
+  position: relative;
+  flex: 1;
+  width: 332px;
+  min-height: 360px;
+}
+
+.panel__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.panel__interior {
+  fill: var(--surface-auxiliary);
+}
+
+.panel__outline {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.panel__accent-line {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 3;
+  opacity: 0.65;
+}
+
+.panel__accent-shape {
+  fill: var(--foreground);
+  opacity: 0.65;
+}
+
+.panel__label {
+  position: absolute;
+  top: 32px;
+  left: 24px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.panel--sideband .panel__label {
+  left: 96px;
+}
+
+.panel__meta {
+  position: absolute;
+  top: 96px;
+  left: 24px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.panel__rule {
+  position: absolute;
+  height: 1px;
+  background: var(--muted);
+}
+
+.panel__rule--header {
+  top: 72px;
+  left: 24px;
+  width: 284px;
+}
+
+.panel__rule--footer {
+  bottom: 59px;
+  left: 24px;
+  width: 284px;
+}
+
+.panel--sideband .panel__rule--footer {
+  left: 28px;
+  width: 276px;
+}
+
+/* Scrollable content area, kept inside the frame's interior and above the footer rule. */
+.panel__body {
+  position: absolute;
+  top: 130px;
+  bottom: 76px;
+  left: 24px;
+  right: 36px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.6;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+.panel--sideband .panel__body {
+  top: 112px;
+  left: 28px;
+  right: 22px;
+  padding-right: 6px;
+}

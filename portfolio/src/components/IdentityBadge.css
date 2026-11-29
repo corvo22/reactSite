@@ -1,0 +1,39 @@
+.identity-badge {
+  position: relative;
+  flex: none;
+  width: 332px;
+  height: 323px;
+  /* The avatar sits 3px above the 32px page margin in the design. */
+  margin-top: -3px;
+}
+
+.identity-badge__avatar {
+  position: absolute;
+  left: 26px;
+  top: 0;
+  width: 222px;
+  height: 229px;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.identity-badge__decoration {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+/* Sits directly above the connector's end circle (centre x≈302, top y≈286 in badge
+   coordinates), centred on it and ending just short of it. */
+.identity-badge__label {
+  position: absolute;
+  left: 293px;
+  bottom: 43px;
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
